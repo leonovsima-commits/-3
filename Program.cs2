@@ -1,0 +1,153 @@
+﻿using System;
+using System.Linq;
+
+class Program
+{
+    // Задание 1
+    static void DrawSquare(int size, char symbol)
+    {
+        for (int i = 0; i <= size; i++) 
+        {
+            for (int j = 0; j < size; j++)
+            {
+                Console.Write(symbol + " ");
+            }
+            Console.WriteLine();
+        }
+    }
+
+    // Задание 2
+    static bool IsPalindrome(int num)
+    {
+        string s = num.ToString();
+        string rev = "";
+
+        for (int i = s.Length - 1; i >= 0; i--)
+        {
+            rev += s[i];
+        }
+
+        if (s == rev)
+            return true;
+        else
+            return false;
+    }
+
+    // Задание 3
+    static int[] FilterArray(int[] arr, int[] filter)
+    {
+        int[] result = new int[arr.Length];
+        int k = 0;
+
+        for (int i = 0; i < arr.Length; i++)
+        {
+            bool found = false;
+            for (int j = 0; j < filter.Length; j++)
+            {
+                if (arr[i] == filter[j])
+                {
+                    found = true;
+                }
+            }
+
+            if (found == false)
+            {
+                result[k] = arr[i];
+                k++;
+            }
+        }
+
+        return result;
+    }
+
+    static void Main()
+    {
+        DrawSquare(4, '*');
+
+        Console.WriteLine(IsPalindrome(1221));
+
+        int[] a = { 1, 2, 6, -1, 88, 7, 6 };
+        int[] f = { 6, 88, 7 };
+        var res = FilterArray(a, f);
+
+        foreach (var x in res)
+            Console.Write(x + " ");
+
+        Console.WriteLine();
+
+        Website site = new Website();
+        site.Input();
+        site.Output();
+
+        Journal j = new Journal();
+        j.Input();
+        j.Output();
+    }
+}
+
+// Задание 4
+class Website
+{
+    string name;
+    string path;
+    string description;
+    string ip;
+
+    public void Input()
+    {
+        Console.WriteLine("Name:");
+        name = Console.ReadLine();
+        Console.WriteLine("Path:");
+        path = Console.ReadLine();
+        Console.WriteLine("Description:");
+        description = Console.ReadLine();
+        Console.WriteLine("IP:");
+        ip = Console.ReadLine();
+    }
+
+    public void Output()
+    {
+        Console.WriteLine(name + " " + path);
+        Console.WriteLine(description);
+    }
+
+    public string GetName()
+    {
+        return name;
+    }
+}
+
+// Задание 5
+class Journal
+{
+    string name;
+    int year;
+    string description;
+    string phone;
+    string email;
+
+    public void Input()
+    {
+        Console.WriteLine("Name:");
+        name = Console.ReadLine();
+        Console.WriteLine("Year:");
+        year = Convert.ToInt32(Console.ReadLine());
+        Console.WriteLine("Description:");
+        description = Console.ReadLine();
+        Console.WriteLine("Phone:");
+        phone = Console.ReadLine();
+        Console.WriteLine("Email:");
+        email = Console.ReadLine();
+    }
+
+    public void Output()
+    {
+        Console.WriteLine(name + " " + year);
+    }
+
+    public int GetYear()
+    {
+        return year;
+    }
+}
+
